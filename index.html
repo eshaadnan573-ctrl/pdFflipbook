@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#123f34" />
+  <meta name="description" content="Upload a PDF and read it like a real printed book with smooth page flip animation." />
+  <title>Real FlipBook Reader</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+</head>
+<body>
+  <div id="loader" class="loader hidden">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <h3 id="loaderTitle">Loading book...</h3>
+      <p id="loaderText">Please wait</p>
+      <progress id="loaderProgress" max="100" value="0"></progress>
+    </div>
+  </div>
+
+  <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden />
+
+  <main id="homeScreen" class="home screen">
+    <section class="hero">
+      <div class="brand-row">
+        <div class="logo">📖</div>
+        <div>
+          <h1>Real FlipBook Reader</h1>
+          <p>Upload PDF. Read like a real printed book.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="continueBtn" class="btn primary hidden">Continue Reading</button>
+        <button id="uploadHomeBtn" class="btn secondary">Upload New PDF</button>
+      </div>
+    </section>
+
+    <section class="features">
+      <div>📱 All devices</div>
+      <div>🫳 Touch & swipe</div>
+      <div>🔊 Page sound</div>
+      <div>🔖 Last page saved</div>
+    </section>
+
+    <section class="library">
+      <div class="section-head">
+        <div>
+          <h2>Recent Books</h2>
+          <p>Books are stored locally in this browser only.</p>
+        </div>
+        <button id="clearLibraryBtn" class="small danger">Clear</button>
+      </div>
+      <div id="recentList" class="recent-list">
+        <p class="empty-text">No book uploaded yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="readerScreen" class="reader screen hidden">
+    <header class="topbar">
+      <button id="homeBtn" class="icon-btn" title="Back to library">←</button>
+      <div class="title-area">
+        <strong id="bookTitle">Book</strong>
+        <span id="pageCounter">0 / 0</span>
+      </div>
+      <div class="top-actions">
+        <button id="uploadReaderBtn" class="icon-btn wide" title="Upload another PDF">＋PDF</button>
+        <button id="soundBtn" class="icon-btn" title="Page sound">🔊</button>
+        <button id="themeBtn" class="icon-btn" title="Dark mode">☾</button>
+        <button id="fullscreenBtn" class="icon-btn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <section class="stage">
+      <button id="tapPrev" class="tap-zone tap-left" aria-label="Previous page"></button>
+      <div id="bookShell" class="book-shell">
+        <div id="flipbook" class="flipbook"></div>
+      </div>
+      <button id="tapNext" class="tap-zone tap-right" aria-label="Next page"></button>
+    </section>
+
+    <footer class="controls">
+      <button id="firstBtn" class="control-btn" title="First page">|‹</button>
+      <button id="prevBtn" class="control-btn" title="Previous page">‹</button>
+      <div class="zoom">
+        <button id="zoomOutBtn" class="control-btn" title="Zoom out">−</button>
+        <input id="zoomRange" type="range" min="75" max="135" value="100" />
+        <button id="zoomInBtn" class="control-btn" title="Zoom in">＋</button>
+      </div>
+      <button id="nextBtn" class="control-btn" title="Next page">›</button>
+      <button id="lastBtn" class="control-btn" title="Last page">›|</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
